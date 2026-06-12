@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Dr. Phan Thị Lan | Portfolio</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --navy:#0d2b4e;--blue:#1a5276;--accent:#2e86c1;--light:#eaf4fb;
+    --gold:#d4a017;--white:#fff;--gray:#f4f6f9;--text:#2c3e50;
+  }
+  body{font-family:'Segoe UI',sans-serif;color:var(--text);background:var(--white)}
+  a{text-decoration:none;color:inherit}
+
+  /* NAV */
+  nav{position:fixed;top:0;width:100%;background:var(--navy);z-index:100;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:60px}
+  .nav-logo{color:var(--white);font-weight:700;font-size:1.1rem;letter-spacing:1px}
+  .nav-links{display:flex;gap:1.5rem}
+  .nav-links a{color:#cde;font-size:.85rem;letter-spacing:.5px;transition:.2s}
+  .nav-links a:hover{color:var(--gold)}
+  .lang-btn{background:var(--accent);color:#fff;border:none;padding:4px 12px;border-radius:20px;cursor:pointer;font-size:.8rem}
+
+  /* HERO */
+  #hero{background:linear-gradient(135deg,var(--navy) 60%,var(--blue));min-height:100vh;display:flex;align-items:center;justify-content:center;padding:80px 2rem 2rem;text-align:center}
+  .hero-inner{max-width:800px}
+  .avatar-wrap{width:160px;height:160px;border-radius:50%;border:4px solid var(--gold);overflow:hidden;margin:0 auto 1.5rem;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+  .avatar-wrap img{width:100%;height:100%;object-fit:cover;object-position:top center}
+  .hero-name{color:#fff;font-size:2.4rem;font-weight:800;letter-spacing:1px}
+  .hero-name span{color:var(--gold)}
+  .hero-title{color:#acd;margin:.5rem 0 1rem;font-size:1.05rem}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:1.5rem}
+  .tag{background:rgba(255,255,255,.12);color:#def;padding:4px 14px;border-radius:20px;font-size:.8rem;border:1px solid rgba(255,255,255,.2)}
+  .hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+  .btn{padding:10px 28px;border-radius:30px;font-size:.9rem;font-weight:600;cursor:pointer;border:none;transition:.2s}
+  .btn-primary{background:var(--gold);color:var(--navy)}
+  .btn-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5)}
+  .btn:hover{transform:translateY(-2px);opacity:.9}
+
+  /* SECTIONS */
+  section{padding:5rem 2rem}
+  section:nth-child(even){background:var(--gray)}
+  .section-inner{max-width:900px;margin:0 auto}
+  .sec-title{font-size:1.7rem;font-weight:800;color:var(--navy);margin-bottom:.3rem}
+  .sec-sub{font-size:.9rem;color:var(--accent);margin-bottom:2rem;font-style:italic}
+  .divider{width:50px;height:4px;background:var(--gold);border-radius:4px;margin:.5rem 0 2rem}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+  @media(max-width:600px){.about-grid{grid-template-columns:1fr}}
+  .about-card{background:#fff;border-radius:12px;padding:1.5rem;box-shadow:0 2px 12px rgba(0,0,0,.07)}
+  .about-card h4{color:var(--accent);margin-bottom:.5rem;font-size:.95rem}
+  .about-card p{font-size:.9rem;line-height:1.7;color:#444}
+
+  /* EDUCATION */
+  .timeline{position:relative;padding-left:2rem}
+  .timeline::before{content:'';position:absolute;left:.6rem;top:0;bottom:0;width:2px;background:var(--accent);opacity:.3}
+  .tl-item{position:relative;margin-bottom:2rem}
+  .tl-dot{position:absolute;left:-1.6rem;top:.3rem;width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid #fff;box-shadow:0 0 0 3px var(--accent)}
+  .tl-year{font-size:.78rem;color:var(--accent);font-weight:700;letter-spacing:1px}
+  .tl-title{font-weight:700;color:var(--navy);margin:.2rem 0}
+  .tl-place{font-size:.85rem;color:#666;font-style:italic}
+
+  /* RESEARCH */
+  .research-grid{display:grid;gap:1.2rem}
+  .res-card{background:#fff;border-left:4px solid var(--accent);border-radius:8px;padding:1.2rem 1.5rem;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+  .res-org{font-size:.78rem;color:var(--gold);font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+  .res-title{font-weight:700;color:var(--navy);margin:.3rem 0 .2rem}
+  .res-desc{font-size:.85rem;color:#555;line-height:1.6}
+  .res-badge{display:inline-block;font-size:.72rem;background:var(--light);color:var(--accent);padding:2px 8px;border-radius:10px;margin-top:.5rem;margin-right:.3rem;border:1px solid #b8d9f0}
+
+  /* PUBLICATIONS */
+  .pub-list{list-style:none}
+  .pub-list li{background:#fff;border-radius:8px;padding:1rem 1.2rem;margin-bottom:.8rem;border-left:3px solid var(--gold);box-shadow:0 1px 6px rgba(0,0,0,.06);font-size:.88rem;line-height:1.6}
+  .pub-type{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--accent);margin-bottom:.3rem}
+
+  /* SKILLS */
+  .skills-wrap{display:flex;flex-wrap:wrap;gap:2rem}
+  .skill-group{flex:1;min-width:200px}
+  .skill-group h4{color:var(--navy);margin-bottom:.8rem;font-size:.95rem}
+  .skill-tag{display:inline-block;background:var(--light);color:var(--accent);border:1px solid #b8d9f0;border-radius:20px;padding:4px 14px;font-size:.82rem;margin:3px}
+
+  /* CONTACT */
+  #contact{background:var(--navy);color:#fff}
+  #contact .sec-title{color:#fff}
+  #contact .sec-sub{color:#acd}
+  .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-top:1.5rem}
+  .contact-item{background:rgba(255,255,255,.08);border-radius:12px;padding:1.2rem;text-align:center}
+  .contact-item .icon{font-size:1.8rem;margin-bottom:.5rem}
+  .contact-item p{font-size:.85rem;color:#cde}
+  .contact-item a{color:var(--gold);font-weight:600}
+
+  footer{background:#07182b;text-align:center;padding:1rem;color:#556;font-size:.78rem}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Dr. Phan Thị Lan</div>
+  <div class="nav-links">
+    <a href="#about" data-en="About" data-vi="Giới thiệu">About</a>
+    <a href="#education" data-en="Education" data-vi="Học vấn">Education</a>
+    <a href="#research" data-en="Research" data-vi="Nghiên cứu">Research</a>
+    <a href="#publications" data-en="Publications" data-vi="Công bố">Publications</a>
+    <a href="#contact" data-en="Contact" data-vi="Liên hệ">Contact</a>
+  </div>
+  <button class="lang-btn" onclick="toggleLang()">🌐 VI</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="avatar-wrap">
+      <img src="data:image/jpeg;base64,__PHOTO_PLACEHOLDER__" alt="Dr. Phan Thị Lan" id="heroImg"/>
+    </div>
+    <div class="hero-name">Dr. Phan Thị <span>Lan</span></div>
+    <div class="hero-title" data-en="Researcher · Engineer · Educator | Hanoi, Vietnam" data-vi="Nhà nghiên cứu · Kỹ sư · Nhà giáo | Hà Nội, Việt Nam">
+      Researcher · Engineer · Educator | Hanoi, Vietnam
+    </div>
+    <div class="hero-tags">
+      <span class="tag">Nanoscience</span>
+      <span class="tag">Plasma Technology</span>
+      <span class="tag">Wearable Devices</span>
+      <span class="tag">Autonomous Robots</span>
+      <span class="tag">Materials Science</span>
+    </div>
+    <div class="hero-btns">
+      <a href="#contact"><button class="btn btn-primary" data-en="Get in Touch" data-vi="Liên hệ hợp tác">Get in Touch</button></a>
+      <a href="#publications"><button class="btn btn-outline" data-en="View Publications" data-vi="Xem công bố">View Publications</button></a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="sec-title" data-en="About Me" data-vi="Giới thiệu bản thân">About Me</div>
+    <div class="divider"></div>
+    <div class="about-grid">
+      <div class="about-card">
+        <h4 data-en="🔬 Research Focus" data-vi="🔬 Hướng nghiên cứu">🔬 Research Focus</h4>
+        <p data-en="My research spans nanoscience, plasma-based nanofabrication, wearable sensing devices, and autonomous robotic systems. I integrate materials science with intelligent system design to create impactful, real-world solutions." data-vi="Nghiên cứu của tôi trải rộng trên các lĩnh vực khoa học nano, chế tạo nano bằng plasma, thiết bị cảm biến đeo được và hệ thống robot tự hành. Tôi kết hợp khoa học vật liệu với thiết kế hệ thống thông minh để tạo ra các giải pháp thực tiễn.">
+          My research spans nanoscience, plasma-based nanofabrication, wearable sensing devices, and autonomous robotic systems. I integrate materials science with intelligent system design to create impactful, real-world solutions.
+        </p>
+      </div>
+      <div class="about-card">
+        <h4 data-en="🌏 Background" data-vi="🌏 Quá trình">🌏 Background</h4>
+        <p data-en="With dual PhDs from Dongguk University and KIST/UST (Korea), and over 15 years of research and teaching experience across Vietnam and Korea, I bring a strongly international and interdisciplinary perspective." data-vi="Với hai bằng Tiến sĩ từ Đại học Dongguk và KIST/UST (Hàn Quốc), cùng hơn 15 năm kinh nghiệm nghiên cứu và giảng dạy tại Việt Nam và Hàn Quốc, tôi mang đến góc nhìn quốc tế và liên ngành sâu rộng.">
+          With dual PhDs from Dongguk University and KIST/UST (Korea), and over 15 years of research and teaching experience across Vietnam and Korea, I bring a strongly international and interdisciplinary perspective.
+        </p>
+      </div>
+      <div class="about-card">
+        <h4 data-en="🤝 Collaboration" data-vi="🤝 Hợp tác">🤝 Collaboration</h4>
+        <p data-en="I am actively seeking international research collaborations in materials science, nanofabrication, smart devices, and educational innovation. Open to joint projects, visiting roles, and co-authorship." data-vi="Tôi đang tích cực tìm kiếm cơ hội hợp tác nghiên cứu quốc tế trong khoa học vật liệu, chế tạo nano, thiết bị thông minh và đổi mới giáo dục. Sẵn sàng hợp tác đề tài, thỉnh giảng và đồng tác giả.">
+          I am actively seeking international research collaborations in materials science, nanofabrication, smart devices, and educational innovation. Open to joint projects, visiting roles, and co-authorship.
+        </p>
+      </div>
+      <div class="about-card">
+        <h4 data-en="📊 At a Glance" data-vi="📊 Tóm lược">📊 At a Glance</h4>
+        <p data-en="• 2 PhDs (Electrical Eng. & Nanoscience)<br>• 6+ SCI journal papers<br>• 4 patents (Korea)<br>• 2 book chapters (Springer)<br>• 400+ students taught" data-vi="• 2 bằng Tiến sĩ (Kỹ thuật Điện & Khoa học Nano)<br>• 6+ bài báo SCI<br>• 4 bằng sáng chế (Hàn Quốc)<br>• 2 chương sách (Springer)<br>• 400+ sinh viên được đào tạo">
+          • 2 PhDs (Electrical Eng. & Nanoscience)<br>• 6+ SCI journal papers<br>• 4 patents (Korea)<br>• 2 book chapters (Springer)<br>• 400+ students taught
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <div class="sec-title" data-en="Education" data-vi="Học vấn">Education</div>
+    <div class="divider"></div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2016 – 2021</div>
+        <div class="tl-title" data-en="Ph.D. – Nano & IT Technology (Nanoscience)" data-vi="Tiến sĩ – Công nghệ Nano & IT (Khoa học Nano)">Ph.D. – Nano & IT Technology (Nanoscience)</div>
+        <div class="tl-place">Korea Institute of Science and Technology (KIST/UST), Seoul, Korea</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2009 – 2014</div>
+        <div class="tl-title" data-en="Ph.D. – Electronic & Electrical Engineering" data-vi="Tiến sĩ – Kỹ thuật Điện – Điện tử">Ph.D. – Electronic & Electrical Engineering</div>
+        <div class="tl-place">Dongguk University, Seoul, Korea</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2006 – 2008</div>
+        <div class="tl-title" data-en="M.E. – Electrical Engineering" data-vi="Thạc sĩ – Kỹ thuật Điện">M.E. – Electrical Engineering</div>
+        <div class="tl-place" data-en="Hanoi University of Science and Technology, Vietnam" data-vi="Đại học Bách Khoa Hà Nội, Việt Nam">Hanoi University of Science and Technology, Vietnam</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">2001 – 2006</div>
+        <div class="tl-title" data-en="B.E. – Electrical Engineering" data-vi="Kỹ sư – Kỹ thuật Điện">B.E. – Electrical Engineering</div>
+        <div class="tl-place" data-en="Hanoi University of Science and Technology, Vietnam" data-vi="Đại học Bách Khoa Hà Nội, Việt Nam">Hanoi University of Science and Technology, Vietnam</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="section-inner">
+    <div class="sec-title" data-en="Research Experience" data-vi="Kinh nghiệm nghiên cứu">Research Experience</div>
+    <div class="divider"></div>
+    <div class="research-grid">
+      <div class="res-card">
+        <div class="res-org">VKIST – Vietnam, 2021~present</div>
+        <div class="res-title" data-en="Autonomous Mobile Robot" data-vi="Robot di động tự hành">Autonomous Mobile Robot</div>
+        <div class="res-desc" data-en="Mid-tier researcher leading the autonomous mobile robot project at the Vietnam-Korea Institute of Science and Technology, Hoa Lac Hi-Tech Park, Hanoi." data-vi="Nghiên cứu viên bậc trung dẫn dắt dự án robot di động tự hành tại Viện Khoa học và Công nghệ Việt Nam – Hàn Quốc, Khu CNC Hòa Lạc, Hà Nội.">Mid-tier researcher leading the autonomous mobile robot project at the Vietnam-Korea Institute of Science and Technology, Hoa Lac Hi-Tech Park, Hanoi.</div>
+      </div>
+      <div class="res-card">
+        <div class="res-org">KETI – Korea, 2018–2020</div>
+        <div class="res-title" data-en="Wearable Projection & Smart Fitness Devices" data-vi="Thiết bị chiếu đeo được & Đồ thể thao thông minh">Wearable Projection & Smart Fitness Devices</div>
+        <div class="res-desc" data-en="Developed context-adaptive wearable projection devices with 2D MEMS HD optical engines for museum interaction; and i-fitness wear with textile-based sensors for posture correction (K2 company)." data-vi="Phát triển thiết bị chiếu đeo được thích ứng ngữ cảnh với động cơ quang học HD MEMS 2D ứng dụng trong bảo tàng; đồng thời phát triển trang phục fitness thông minh tích hợp cảm b
